@@ -68,9 +68,9 @@ public class TaskHttpAdapter {
             TaskRequestDto dto = parseBody(ctx);
             Task updated = service.update(id, dto.title, dto.completed);
             sendJson(ctx, 200, updated);
-        } catch (IllegalArgumentException e) {
+        } catch (IllegalArgumentException e){
             sendJson(ctx, 400, new ErrorResponseDto(e.getMessage()));
-        } catch (NoSuchElementException e) {
+        } catch (NoSuchElementException e){
             sendJson(ctx, 404, new ErrorResponseDto(e.getMessage()));
         }
     }
